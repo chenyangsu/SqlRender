@@ -891,6 +891,8 @@ sqlite,"DATEDIFF(year,@start, @end)","(STRFTIME('%Y', @end, 'unixepoch') - STRFT
 sqlite,"DATEDIFF(yyyy,@start, @end)","(STRFTIME('%Y', @end, 'unixepoch') - STRFTIME('%Y', @start, 'unixepoch'))"
 sqlite,"DATEDIFF(yy,@start, @end)","(STRFTIME('%Y', @end, 'unixepoch') - STRFTIME('%Y', @start, 'unixepoch'))"
 sqlite,"DATEDIFF(MONTH,@start, @end)","((STRFTIME('%Y', @end, 'unixepoch')*12 + STRFTIME('%m', @end, 'unixepoch')) - (STRFTIME('%Y', @start, 'unixepoch')*12 + STRFTIME('%m', @start, 'unixepoch')) + (CASE WHEN STRFTIME('%d', @end, 'unixepoch') >= STRFTIME('%d', @start, 'unixepoch') then 0 else -1 end))"
+sqlite,"DATEDIFF(mm,@start, @end)","((STRFTIME('%Y', @end, 'unixepoch')*12 + STRFTIME('%m', @end, 'unixepoch')) - (STRFTIME('%Y', @start, 'unixepoch')*12 + STRFTIME('%m', @start, 'unixepoch')) + (CASE WHEN STRFTIME('%d', @end, 'unixepoch') >= STRFTIME('%d', @start, 'unixepoch') then 0 else -1 end))"
+sqlite,"DATEDIFF(m,@start, @end)","((STRFTIME('%Y', @end, 'unixepoch')*12 + STRFTIME('%m', @end, 'unixepoch')) - (STRFTIME('%Y', @start, 'unixepoch')*12 + STRFTIME('%m', @start, 'unixepoch')) + (CASE WHEN STRFTIME('%d', @end, 'unixepoch') >= STRFTIME('%d', @start, 'unixepoch') then 0 else -1 end))"
 sqlite,"DATEDIFF(hour,@start, @end)","((STRFTIME('%s', STRFTIME('%Y-%m-%d %H:00:00', @end, 'unixepoch')) - STRFTIME('%s', STRFTIME('%Y-%m-%d %H:00:00', @start, 'unixepoch'))) / 3600)"
 sqlite,"DATEDIFF(minute,@start, @end)","((STRFTIME('%s', STRFTIME('%Y-%m-%d %H:%M:00', @end, 'unixepoch')) - STRFTIME('%s', STRFTIME('%Y-%m-%d %H:%M:00', @start, 'unixepoch'))) / 60)"
 sqlite,"DATEDIFF(second,@start, @end)","(STRFTIME('%s', @end, 'unixepoch') - STRFTIME('%s', @start, 'unixepoch'))"

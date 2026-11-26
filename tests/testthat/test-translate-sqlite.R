@@ -225,6 +225,14 @@ test_that("translate sql server -> sqlite DATEDIFF monthdate fields", {
   )
 })
 
+test_that("translate sql server -> sqlite DATEDIFF mm and m", {
+  expected <- "SELECT ((STRFTIME('%Y', date2, 'unixepoch')*12 + STRFTIME('%m', date2, 'unixepoch')) - (STRFTIME('%Y', date1, 'unixepoch')*12 + STRFTIME('%m', date1, 'unixepoch')) + (CASE WHEN STRFTIME('%d', date2, 'unixepoch') >= STRFTIME('%d', date1, 'unixepoch') then 0 else -1 end));"
+  sql <- translate("SELECT DATEDIFF(mm, date1, date2);", targetDialect = "sqlite")
+  expect_equal_ignore_spaces(sql, expected)
+  sql <- translate("SELECT DATEDIFF(m, date1, date2);", targetDialect = "sqlite")
+  expect_equal_ignore_spaces(sql, expected)
+})
+
 test_that("translate sql server -> sqlite DATEDIFF hour, minute, second", {
   sql <- translate("SELECT DATEDIFF(hour, visit_start_datetime, visit_end_datetime) FROM visit_occurrence;", targetDialect = "sqlite")
   expect_equal_ignore_spaces(
