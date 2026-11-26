@@ -118,7 +118,7 @@ test_that("translate sql server -> sqliteql TOP subquery", {
 
 test_that("translate sql server -> sqlite date to string", {
   sql <- translate("SELECT CONVERT(VARCHAR,start_date,112) FROM table;", targetDialect = "sqlite")
-  expect_equal_ignore_spaces(sql, "SELECT CAST(STRFTIME('%Y%m%d', start_date) AS REAL) FROM table;")
+  expect_equal_ignore_spaces(sql, "SELECT STRFTIME('%Y%m%d', start_date, 'unixepoch') FROM table;")
 })
 
 test_that("translate sql server -> sqlite CONVERT(AS DATE)", {
