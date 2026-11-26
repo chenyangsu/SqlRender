@@ -160,6 +160,14 @@ test_that("translate sql server -> DuckDB GETDATE", {
   expect_equal_ignore_spaces(sql, "CURRENT_DATE")
 })
 
+test_that("translate sql server -> DuckDB DATETIMEFROMPARTS", {
+  sql <- translate("SELECT DATETIMEFROMPARTS(yr, mo, dy, hh, mi, ss, ms) FROM t;", targetDialect = "duckdb")
+  expect_equal_ignore_spaces(
+    sql,
+    "SELECT MAKE_TIMESTAMP(CAST(yr AS BIGINT), CAST(mo AS BIGINT), CAST(dy AS BIGINT), CAST(hh AS BIGINT), CAST(mi AS BIGINT), CAST(ss AS DOUBLE) + CAST(ms AS DOUBLE) / 1000) FROM t;"
+  )
+})
+
 test_that("translate sql server -> DuckDB CREATE INDEX", {
   sql <- translate("CREATE INDEX idx_1 ON main.person (person_id);", targetDialect = "duckdb")
   expect_equal_ignore_spaces(sql, "CREATE INDEX idx_1 ON main.person (person_id);")

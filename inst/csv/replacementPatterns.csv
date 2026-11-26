@@ -1297,7 +1297,7 @@ duckdb,+ CAST(@a AS varchar(@b)),|| CAST(@a AS varchar(@b))
 duckdb,CAST(@a AS varchar) +,CAST(@a AS varchar) ||
 duckdb,+ CAST(@a AS varchar),|| CAST(@a AS varchar)
 duckdb,"DATEFROMPARTS(@year,@month,@day)","(CAST(@year AS VARCHAR) || '-' || CAST(@month AS VARCHAR) || '-' || CAST(@day AS VARCHAR)) :: DATE"
-duckdb,"DATETIMEFROMPARTS(@year,@month,@day,@hour,@minute,@second,@ms)","(CAST(@year AS VARCHAR) || '-' || CAST(@month AS VARCHAR) || '-' || CAST(@day AS VARCHAR) || '-' || CAST(@hour AS VARCHAR) || '-' || CAST(@minute AS VARCHAR) || '-' || CAST(@second AS VARCHAR)) :: DATE"
+duckdb,"DATETIMEFROMPARTS(@year,@month,@day,@hour,@minute,@second,@ms)","MAKE_TIMESTAMP(CAST(@year AS BIGINT), CAST(@month AS BIGINT), CAST(@day AS BIGINT), CAST(@hour AS BIGINT), CAST(@minute AS BIGINT), CAST(@second AS DOUBLE) + CAST(@ms AS DOUBLE) / 1000)"
 duckdb,YEAR(@date),YEAR(CAST(@date AS DATE))
 duckdb,MONTH(@date),MONTH(CAST(@date AS DATE))
 duckdb,DAY(@date),DAY(CAST(@date AS DATE))
